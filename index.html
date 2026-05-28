@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sona S P | ECE Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --coral: #FF6B6B;
+    --teal: #1ECBE1;
+    --yellow: #FFD93D;
+    --purple: #A259FF;
+    --green: #6BCB77;
+    --dark: #0D0D1A;
+    --dark2: #13132b;
+    --card: #181830;
+    --text: #F0F0FF;
+    --muted: #9999BB;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ---- NOISE OVERLAY ---- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(13,13,26,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nav-logo {
+    font-family: 'Righteous', cursive;
+    font-size: 1.5rem;
+    background: linear-gradient(90deg, var(--coral), var(--yellow));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: 1px;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.9rem;
+    font-weight: 500; letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* ---- HERO ---- */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 80% 20%, rgba(30,203,225,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 10% 80%, rgba(255,107,107,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 50% 50%, rgba(162,89,255,0.07) 0%, transparent 70%);
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 700px; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(30,203,225,0.15);
+    border: 1px solid rgba(30,203,225,0.4);
+    color: var(--teal);
+    font-size: 0.8rem; font-family: 'Space Mono', monospace;
+    padding: 0.35rem 1rem; border-radius: 999px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-name {
+    font-family: 'Righteous', cursive;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 1.05;
+    animation: fadeUp 0.7s 0.1s ease both;
+    background: linear-gradient(135deg, #fff 30%, var(--coral) 60%, var(--yellow));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-role {
+    font-size: 1.2rem; color: var(--muted); margin-top: 1rem;
+    font-weight: 400; animation: fadeUp 0.7s 0.2s ease both;
+    line-height: 1.7;
+  }
+  .hero-role span { color: var(--teal); font-weight: 600; }
+  .hero-tagline {
+    margin-top: 1.5rem;
+    font-size: 1rem; color: var(--muted);
+    animation: fadeUp 0.7s 0.3s ease both;
+    max-width: 540px; line-height: 1.8;
+  }
+  .hero-cta {
+    margin-top: 2.5rem;
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .btn {
+    padding: 0.8rem 1.8rem; border-radius: 8px;
+    font-size: 0.9rem; font-weight: 600; text-decoration: none;
+    cursor: pointer; border: none; transition: all 0.25s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--coral), var(--purple));
+    color: #fff;
+    box-shadow: 0 4px 24px rgba(255,107,107,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,107,107,0.5); }
+  .btn-outline {
+    background: transparent;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    color: var(--text);
+  }
+  .btn-outline:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-2px); }
+
+  .hero-shapes {
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: 45%; z-index: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .circuit-art {
+    width: 380px; height: 380px;
+    opacity: 0.15;
+    animation: spin 40s linear infinite;
+  }
+
+  /* ---- SECTION COMMON ---- */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem; letter-spacing: 3px;
+    color: var(--coral); text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Righteous', cursive;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1; margin-bottom: 3rem;
+  }
+  .section-title span { color: var(--teal); }
+
+  /* ---- ABOUT ---- */
+  #about { background: var(--dark2); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .about-text p {
+    color: var(--muted); line-height: 1.9; font-size: 1rem; margin-bottom: 1.2rem;
+  }
+  .about-text p strong { color: var(--text); }
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px; padding: 1.5rem;
+    transition: transform 0.3s, border-color 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  }
+  .stat-card:nth-child(1)::before { background: var(--coral); }
+  .stat-card:nth-child(2)::before { background: var(--teal); }
+  .stat-card:nth-child(3)::before { background: var(--yellow); }
+  .stat-card:nth-child(4)::before { background: var(--purple); }
+  .stat-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.15); }
+  .stat-number {
+    font-family: 'Righteous', cursive; font-size: 2.2rem;
+    background: linear-gradient(135deg, var(--coral), var(--yellow));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .stat-label { color: var(--muted); font-size: 0.85rem; margin-top: 0.3rem; }
+
+  /* ---- SKILLS ---- */
+  #skills { background: var(--dark); }
+  .skills-container {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+  }
+  .skills-group {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px; padding: 2rem;
+    transition: transform 0.3s;
+  }
+  .skills-group:hover { transform: translateY(-4px); }
+  .skills-group-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.7rem;
+  }
+  .group-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+  }
+  .skill-item { margin-bottom: 1.2rem; }
+  .skill-top { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+  .skill-name { font-size: 0.9rem; color: var(--text); }
+  .skill-level { font-size: 0.8rem; color: var(--muted); font-family: 'Space Mono', monospace; }
+  .skill-bar {
+    height: 6px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden;
+  }
+  .skill-fill {
+    height: 100%; border-radius: 99px;
+    animation: fillBar 1.2s ease-out both;
+    animation-delay: var(--delay, 0s);
+  }
+
+  /* ---- EDUCATION ---- */
+  #education { background: var(--dark2); }
+  .edu-timeline { position: relative; padding-left: 2rem; }
+  .edu-timeline::before {
+    content: ''; position: absolute; left: 0; top: 8px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--coral), var(--teal), var(--purple));
+  }
+  .edu-item {
+    position: relative; margin-bottom: 2.5rem;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px; padding: 1.8rem 2rem;
+    margin-left: 1.5rem;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .edu-item:hover { transform: translateX(6px); border-color: rgba(30,203,225,0.3); }
+  .edu-dot {
+    position: absolute; left: -2.7rem; top: 1.8rem;
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 2px solid var(--dark);
+  }
+  .edu-year {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem; color: var(--teal);
+    margin-bottom: 0.5rem;
+  }
+  .edu-degree { font-size: 1.05rem; font-weight: 600; color: var(--text); margin-bottom: 0.3rem; }
+  .edu-school { color: var(--muted); font-size: 0.9rem; }
+  .edu-score {
+    display: inline-block; margin-top: 0.8rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px; padding: 0.25rem 0.7rem;
+    font-family: 'Space Mono', monospace; font-size: 0.8rem; color: var(--yellow);
+  }
+
+  /* ---- EXPERIENCE ---- */
+  #experience { background: var(--dark); }
+  .exp-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px; padding: 2.5rem;
+    display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: start;
+    max-width: 800px;
+    transition: transform 0.3s;
+  }
+  .exp-card:hover { transform: translateY(-4px); }
+  .exp-icon {
+    width: 60px; height: 60px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--teal), var(--purple));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; flex-shrink: 0;
+  }
+  .exp-role { font-size: 1.1rem; font-weight: 700; color: var(--text); }
+  .exp-company { color: var(--teal); font-size: 0.9rem; margin-top: 0.2rem; }
+  .exp-period {
+    font-family: 'Space Mono', monospace; font-size: 0.75rem;
+    color: var(--muted); margin-top: 0.5rem;
+  }
+  .exp-desc { margin-top: 1rem; color: var(--muted); line-height: 1.8; font-size: 0.95rem; }
+  .exp-note {
+    margin-top: 1rem;
+    background: rgba(30,203,225,0.08);
+    border-left: 3px solid var(--teal);
+    padding: 0.8rem 1rem; border-radius: 0 8px 8px 0;
+    font-size: 0.85rem; color: var(--teal);
+  }
+
+  /* ---- PROJECTS ---- */
+  #projects { background: var(--dark2); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2rem; }
+  .project-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px; padding: 2rem; overflow: hidden;
+    position: relative; transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--coral), var(--yellow), var(--teal));
+  }
+  .project-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+  .project-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .project-name { font-family: 'Righteous', cursive; font-size: 1.25rem; color: var(--text); margin-bottom: 0.8rem; }
+  .project-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.8; margin-bottom: 1.2rem; }
+  .project-points { list-style: none; }
+  .project-points li {
+    color: var(--muted); font-size: 0.85rem; padding: 0.3rem 0;
+    display: flex; align-items: flex-start; gap: 0.6rem; line-height: 1.6;
+  }
+  .project-points li::before { content: '▸'; color: var(--teal); flex-shrink: 0; margin-top: 1px; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
+  .tag {
+    font-family: 'Space Mono', monospace; font-size: 0.7rem;
+    padding: 0.25rem 0.7rem; border-radius: 6px;
+  }
+
+  /* ---- CERTIFICATES ---- */
+  #certificates { background: var(--dark); }
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+  .cert-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px; padding: 1.5rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .cert-card:hover { transform: translateY(-4px); border-color: rgba(255,211,61,0.4); }
+  .cert-icon {
+    font-size: 1.8rem; flex-shrink: 0;
+    width: 48px; height: 48px;
+    background: rgba(255,211,61,0.1);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cert-name { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 0.3rem; }
+  .cert-issuer { font-size: 0.8rem; color: var(--muted); }
+  .cert-add {
+    background: rgba(255,255,255,0.03);
+    border: 1.5px dashed rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 1.5rem;
+    display: flex; gap: 1rem; align-items: center;
+    cursor: pointer; transition: border-color 0.3s;
+    color: var(--muted); font-size: 0.85rem;
+  }
+  .cert-add:hover { border-color: var(--coral); color: var(--coral); }
+
+  /* ---- CONTACT ---- */
+  #contact { background: var(--dark2); }
+  .contact-wrapper {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+  }
+  .contact-info p { color: var(--muted); line-height: 1.8; margin-bottom: 2rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px; text-decoration: none;
+    transition: all 0.25s;
+    color: var(--text);
+  }
+  .contact-link:hover { border-color: var(--teal); transform: translateX(6px); }
+  .contact-link-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-link-text { font-size: 0.9rem; }
+  .contact-link-label { color: var(--muted); font-size: 0.75rem; font-family: 'Space Mono', monospace; }
+  .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-group label { font-size: 0.8rem; color: var(--muted); font-family: 'Space Mono', monospace; letter-spacing: 1px; }
+  .form-group input, .form-group textarea {
+    background: var(--card); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px; padding: 0.9rem 1rem; color: var(--text);
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+    transition: border-color 0.2s; outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--teal); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+
+  /* ---- FOOTER ---- */
+  footer {
+    text-align: center; padding: 2rem;
+    color: var(--muted); font-size: 0.8rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    font-family: 'Space Mono', monospace;
+  }
+  footer span { color: var(--coral); }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fillBar {
+    from { width: 0 !important; }
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-16px); }
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding: 7rem 1.5rem 3rem; }
+    .hero-shapes { display: none; }
+    .about-grid, .skills-container, .contact-wrapper { grid-template-columns: 1fr; gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SSP</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certificates">Certificates</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">⚡ ECE Engineer · Hardware &amp; Software</div>
+    <h1 class="hero-name">Sona S P</h1>
+    <p class="hero-role">
+      Electronics &amp; Communication Engineer<br/>
+      <span>Building at the intersection of circuits &amp; code</span>
+    </p>
+    <p class="hero-tagline">
+      A passionate ECE student with a love for both the logic of hardware and the creativity of software. From programming microcontrollers to writing Python scripts — I thrive where electrons meet algorithms.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#projects">View Projects</a>
+      <a class="btn btn-outline" href="#contact">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-shapes">
+    <svg class="circuit-art" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="200" cy="200" r="190" stroke="#1ECBE1" stroke-width="1" stroke-dasharray="6 4"/>
+      <circle cx="200" cy="200" r="140" stroke="#FF6B6B" stroke-width="1" stroke-dasharray="4 6"/>
+      <circle cx="200" cy="200" r="90" stroke="#FFD93D" stroke-width="1" stroke-dasharray="8 3"/>
+      <circle cx="200" cy="200" r="40" stroke="#A259FF" stroke-width="2"/>
+      <line x1="200" y1="10" x2="200" y2="390" stroke="#1ECBE1" stroke-width="0.5" stroke-dasharray="4 4"/>
+      <line x1="10" y1="200" x2="390" y2="200" stroke="#FF6B6B" stroke-width="0.5" stroke-dasharray="4 4"/>
+      <line x1="60" y1="60" x2="340" y2="340" stroke="#FFD93D" stroke-width="0.5" stroke-dasharray="4 4"/>
+      <line x1="340" y1="60" x2="60" y2="340" stroke="#A259FF" stroke-width="0.5" stroke-dasharray="4 4"/>
+      <rect x="185" y="185" width="30" height="30" stroke="#fff" stroke-width="1.5" fill="none" rx="4"/>
+      <circle cx="200" cy="10" r="5" fill="#1ECBE1"/>
+      <circle cx="200" cy="390" r="5" fill="#1ECBE1"/>
+      <circle cx="10" cy="200" r="5" fill="#FF6B6B"/>
+      <circle cx="390" cy="200" r="5" fill="#FF6B6B"/>
+      <circle cx="60" cy="60" r="5" fill="#FFD93D"/>
+      <circle cx="340" cy="340" r="5" fill="#FFD93D"/>
+      <circle cx="340" cy="60" r="5" fill="#A259FF"/>
+      <circle cx="60" cy="340" r="5" fill="#A259FF"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01 · Who I Am</div>
+  <h2 class="section-title">About <span>Me</span></h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Hi! I'm <strong>Sona S P</strong>, a 2nd-year Electronics and Communication Engineering student at Sona College of Technology, Salem. I'm passionate about bridging the gap between hardware and software to build real-world solutions.</p>
+      <p>My curiosity spans across <strong>embedded systems</strong>, <strong>IoT</strong>, and <strong>programming</strong>. I love experimenting with microcontrollers like ESP32 and Arduino, connecting them to sensors, and writing the code that brings these systems to life.</p>
+      <p>I believe that every problem has an engineering solution — it just needs the right mix of creativity, persistence, and a good circuit diagram. Currently sharpening my skills in Python, MATLAB, and digital electronics.</p>
+      <p style="color: var(--teal);">🎯 <strong>Goal:</strong> To grow as a full-stack embedded engineer — comfortable both designing circuits and developing the software that powers them.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-number">8.37</div>
+        <div class="stat-label">Current CGPA</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">1+</div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">2+</div>
+        <div class="stat-label">Programming Languages</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">IoT</div>
+        <div class="stat-label">Primary Domain</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">02 · What I Know</div>
+  <h2 class="section-title">Skills &amp; <span>Tools</span></h2>
+  <div class="skills-container">
+    <div class="skills-group">
+      <div class="skills-group-title">
+        <div class="group-dot" style="background:var(--teal)"></div>
+        <span style="color:var(--teal)">Software</span>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Python</span><span class="skill-level">Basics</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:55%;background:linear-gradient(90deg,var(--teal),var(--purple));--delay:0.1s"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">C Programming</span><span class="skill-level">Basics</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:60%;background:linear-gradient(90deg,var(--coral),var(--yellow));--delay:0.2s"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">MATLAB</span><span class="skill-level">Basics</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:50%;background:linear-gradient(90deg,var(--yellow),var(--green));--delay:0.3s"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Arduino IDE</span><span class="skill-level">Intermediate</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:65%;background:linear-gradient(90deg,var(--purple),var(--teal));--delay:0.4s"></div></div>
+      </div>
+    </div>
+
+    <div class="skills-group">
+      <div class="skills-group-title">
+        <div class="group-dot" style="background:var(--coral)"></div>
+        <span style="color:var(--coral)">Hardware</span>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Digital Electronics</span><span class="skill-level">Basics</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:60%;background:linear-gradient(90deg,var(--coral),var(--yellow));--delay:0.1s"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Arduino Uno</span><span class="skill-level">Intermediate</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:65%;background:linear-gradient(90deg,var(--green),var(--teal));--delay:0.2s"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">ESP32</span><span class="skill-level">Intermediate</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:62%;background:linear-gradient(90deg,var(--yellow),var(--coral));--delay:0.3s"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Sensors &amp; Modules</span><span class="skill-level">Basics</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:55%;background:linear-gradient(90deg,var(--purple),var(--coral));--delay:0.4s"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">03 · Academic Journey</div>
+  <h2 class="section-title">My <span>Education</span></h2>
+  <div class="edu-timeline">
+
+    <div class="edu-item">
+      <div class="edu-dot" style="background:var(--teal);"></div>
+      <div class="edu-year">2024 – 2028 (Ongoing)</div>
+      <div class="edu-degree">B.E. Electronics &amp; Communication Engineering</div>
+      <div class="edu-school">Sona College of Technology, Salem</div>
+      <div class="edu-score">CGPA: 8.37</div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-dot" style="background:var(--yellow);"></div>
+      <div class="edu-year">HSC · Class XII</div>
+      <div class="edu-degree">Higher Secondary Certificate</div>
+      <div class="edu-school">SRK Matric Higher Secondary School</div>
+      <div class="edu-score">Score: 82%</div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-dot" style="background:var(--coral);"></div>
+      <div class="edu-year">SSC · Class X</div>
+      <div class="edu-degree">Secondary School Certificate</div>
+      <div class="edu-school">SRK Matric Higher Secondary School</div>
+      <div class="edu-score">Score: 76%</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">04 · Work &amp; Internships</div>
+  <h2 class="section-title">My <span>Experience</span></h2>
+  <div class="exp-card">
+    <div class="exp-icon">🌱</div>
+    <div>
+      <div class="exp-role">Fresher ECE Engineer</div>
+      <div class="exp-company">Sona College of Technology</div>
+      <div class="exp-period">2024 – Present · Student</div>
+      <div class="exp-desc">
+        Currently in the early stages of my engineering journey, focusing on building a strong foundation in both hardware and software domains. Actively working on projects, attending technical workshops, and developing hands-on skills with embedded systems and IoT technologies.
+      </div>
+      <div class="exp-note">
+        💡 Actively looking for internship opportunities in Embedded Systems / IoT / Electronics
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">05 · What I've Built</div>
+  <h2 class="section-title">Featured <span>Projects</span></h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-icon">🌾</div>
+      <div class="project-name">Smart Agriculture System</div>
+      <div class="project-desc">An IoT-based intelligent farming solution designed specifically for hilly terrain — making precision agriculture accessible to challenging geographies.</div>
+      <ul class="project-points">
+        <li>Deployed ESP32 / Arduino Uno for real-time environmental monitoring in hilly regions</li>
+        <li>Integrated soil moisture and temperature sensors for data-driven crop management</li>
+        <li>Designed automated irrigation logic to minimize water wastage on uneven terrain</li>
+        <li>Delivered a cost-effective solution supporting sustainable, eco-friendly farming</li>
+      </ul>
+      <div class="project-tags">
+        <span class="tag" style="background:rgba(30,203,225,0.15);color:var(--teal)">ESP32</span>
+        <span class="tag" style="background:rgba(255,107,107,0.15);color:var(--coral)">Arduino</span>
+        <span class="tag" style="background:rgba(107,203,119,0.15);color:var(--green)">IoT</span>
+        <span class="tag" style="background:rgba(255,211,61,0.15);color:var(--yellow)">Sensors</span>
+        <span class="tag" style="background:rgba(162,89,255,0.15);color:var(--purple)">C/C++</span>
+      </div>
+    </div>
+
+    <div class="project-card" style="border: 1.5px dashed rgba(255,255,255,0.1); opacity:0.7;">
+      <div class="project-icon">🔧</div>
+      <div class="project-name">More Coming Soon</div>
+      <div class="project-desc">Currently exploring new project ideas in the areas of home automation, signal processing with MATLAB, and Python-based data tools.</div>
+      <ul class="project-points">
+        <li>Home Automation using ESP32 &amp; Relay modules</li>
+        <li>Signal Analysis in MATLAB</li>
+        <li>Python mini-projects for data visualization</li>
+      </ul>
+      <div class="project-tags">
+        <span class="tag" style="background:rgba(255,255,255,0.08);color:var(--muted)">In Progress</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates">
+  <div class="section-label">06 · Achievements</div>
+  <h2 class="section-title">Certificates &amp; <span>Courses</span></h2>
+  <div class="cert-grid">
+
+    <div class="cert-card">
+      <div class="cert-icon">🏅</div>
+      <div>
+        <div class="cert-name">Python Programming Basics</div>
+        <div class="cert-issuer">Add your platform (e.g., NPTEL / Coursera)</div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-icon">🔌</div>
+      <div>
+        <div class="cert-name">Arduino &amp; ESP32 Workshop</div>
+        <div class="cert-issuer">Add your organizer / institution</div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-icon">📡</div>
+      <div>
+        <div class="cert-name">IoT Fundamentals</div>
+        <div class="cert-issuer">Add your platform or institute</div>
+      </div>
+    </div>
+
+    <div class="cert-card" style="background:rgba(255,211,61,0.05);border-color:rgba(255,211,61,0.2)">
+      <div class="cert-icon" style="background:rgba(255,211,61,0.15)">✨</div>
+      <div>
+        <div class="cert-name" style="color:var(--yellow)">Add Your Certificate</div>
+        <div class="cert-issuer">Replace with your actual certificates — NPTEL, Coursera, NAAN Mudhalvan, etc.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">07 · Let's Connect</div>
+  <h2 class="section-title">Get In <span>Touch</span></h2>
+  <div class="contact-wrapper">
+    <div class="contact-info">
+      <p>I'm always open to learning opportunities, internships, project collaborations, or just a good tech conversation. Feel free to reach out!</p>
+      <div class="contact-links">
+
+        <a href="mailto:spsonaslm2007@gmail.com" class="contact-link">
+          <div class="contact-link-icon" style="background:rgba(255,107,107,0.15)">📧</div>
+          <div>
+            <div class="contact-link-label">EMAIL</div>
+            <div class="contact-link-text">spsonaslm2007@gmail.com</div>
+          </div>
+        </a>
+
+        <a href="tel:+917604843870" class="contact-link">
+          <div class="contact-link-icon" style="background:rgba(107,203,119,0.15)">📞</div>
+          <div>
+            <div class="contact-link-label">PHONE</div>
+            <div class="contact-link-text">+91 76048 43870</div>
+          </div>
+        </a>
+
+        <a href="https://www.linkedin.com/in/sona-s-p-090a07375" target="_blank" class="contact-link">
+          <div class="contact-link-icon" style="background:rgba(30,203,225,0.15)">💼</div>
+          <div>
+            <div class="contact-link-label">LINKEDIN</div>
+            <div class="contact-link-text">sona-s-p-090a07375</div>
+          </div>
+        </a>
+
+        <a href="https://github.com/spsonaslm2007-cloud" target="_blank" class="contact-link">
+          <div class="contact-link-icon" style="background:rgba(162,89,255,0.15)">🐙</div>
+          <div>
+            <div class="contact-link-label">GITHUB</div>
+            <div class="contact-link-text">spsonaslm2007-cloud</div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-group">
+        <label>YOUR NAME</label>
+        <input type="text" placeholder="e.g.vasantha"/>
+      </div>
+      <div class="form-group">
+        <label>EMAIL ADDRESS</label>
+        <input type="email" placeholder="you@example.com"/>
+      </div>
+      <div class="form-group">
+        <label>MESSAGE</label>
+        <textarea placeholder="Hey Sona, I'd love to connect about..."></textarea>
+      </div>
+      <button class="btn btn-primary" style="width:fit-content" onclick="alert('Thank you for reaching out! Sona will get back to you soon 🌟')">Send Message ✉️</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  Designed &amp; built with <span>♥</span> · Sona S P · ECE Engineer · 2024
+</footer>
+
+</body>
+</html>
